@@ -2,7 +2,7 @@
 
 ## Identitas
 - Peran: Analis Data
-- Tahap: Minggu 2
+- Tahap: Minggu 2 (fondasi audit) dan Minggu 3 (uji sensitivitas)
 - Dataset: All-sky point-source IceCube data, 2008–2018, Version 2.0
 - Cakupan: 10 musim, IC40 sampai IC86_VII
 - Total event: 1.134.450
@@ -70,3 +70,30 @@ Distribusi ini adalah distribusi event teramati terhadap sin(Dec), bukan model l
 
 ## Kesimpulan
 Pipeline pemuatan dan transformasi Minggu 2 berhasil dijalankan pada 10 berkas event dengan total 1.134.450 event. Tidak ditemukan nilai kosong, non-finite, atau pelanggaran rentang yang diperiksa oleh script. Dataset olahan, ringkasan per musim, tabel distribusi sin(Dec), grafik, dan log validasi berhasil dihasilkan.
+
+## Catatan konsistensi asumsi AngErr
+
+Log Minggu 2 mencatat bahwa `AngErr_deg` dipertahankan dalam satuan derajat dan belum dikonversi menjadi sigma karena definisi statistiknya belum terverifikasi. Sementara itu, metadata hasil pipeline uji sensitivitas mencatat `faktor_sigma_terhadap_AngErr = 1.0` dan keterangan bahwa `AngErr` dipakai langsung sebagai sigma sesuai keputusan Gerbang 0. Kedua catatan ini perlu diselaraskan dengan keputusan metodologi kelompok sebelum laporan final; log ini mempertahankan keduanya agar perubahan asumsi dapat ditelusuri.
+
+## 8. Uji kepekaan model latar belakang — Minggu 3
+
+Konfigurasi tambahan `radius5_bins40_per_musim.json` berhasil direkap dan ditambahkan ke tabel uji kepekaan. Konfigurasi ini mempertahankan radius 5°, 40 bin sin(Dec), M=1.000 pseudo-eksperimen, dan seed dasar 42; perbedaannya dari baseline adalah estimasi `B(δ)` dibangun terpisah untuk setiap musim (`per_musim`), bukan dari gabungan musim.
+
+| Besaran | Baseline gabungan | Model per-musim | Perubahan (per-musim − baseline) |
+|---|---:|---:|---:|
+| TXS 0506+056: TS_obs | 1,660435 | 1,279237 | −0,381198 |
+| TXS 0506+056: ns_hat | 15,150290 | 13,457303 | −1,692987 |
+| PKS 1424+240: TS_obs | 8,182396 | 7,492411 | −0,689984 |
+| PKS 1424+240: ns_hat | 36,167280 | 34,338402 | −1,828879 |
+| TS maksimum dua sumber | 8,182396 | 7,492411 | −0,689984 |
+| p pasca-trial | 0,002997 | 0,002997 | ≈0 |
+| sigma pasca-trial satu sisi | 2,748109 | 2,748109 | 0 |
+
+PKS 1424+240 tetap menjadi sumber dengan TS maksimum. Pada konfigurasi per-musim, TS_obs dan ns_hat kedua kandidat lebih rendah daripada baseline gabungan. Nilai p pasca-trial dan sigma pasca-trial tetap sama pada presisi yang dilaporkan; karena itu hasil ini menunjukkan perubahan nilai uji lokal, tetapi tidak mengubah signifikansi pasca-trial yang tercatat untuk konfigurasi tersebut.
+
+### Catatan reproduksibilitas dan keluaran
+- Metadata berkas mencatat 10 musim dan 1.134.450 event; jumlah event dalam radius kandidat tetap 3.725 (TXS) dan 2.555 (PKS).
+- Pemeriksaan dua implementasi likelihood pada ns=5 cocok untuk kedua kandidat (`cocok: true`); selisih rasio log-likelihood sekitar 2,9×10⁻¹¹.
+- Hasil konfigurasi per-musim ditambahkan ke `uji_kepekaan_parameter_lengkap.csv`. Tabel resmi mencakup lima konfigurasi gabungan sebelumnya dan satu konfigurasi per-musim.
+- Interpretasi sensitivitas ini terbatas pada konfigurasi yang telah dijalankan. Tidak ada klaim bahwa semua kombinasi parameter atau model alternatif telah diuji.
+
