@@ -6,6 +6,7 @@ IceCube 10 tahun (10 musim), dengan scrambling RA dan pseudo-experiment.
 Keluaran (dari akar proyek):
   Results/Tables/hasil_minimum_A2.json   semua angka + metadata (seed, versi, checksum)
   Results/Tables/tabel_TS_sumber.csv     tabel TS per sumber (pra dan pasca-trial)
+  Results/Tables/distribusi_ts_bkg_M<M>.npz  distribusi TS latar tiap pseudo-experiment
   Results/Figures/distribusi_TS_pseudo.png
 
 Contoh:
@@ -281,6 +282,11 @@ def simpan(hasil, ts_bkg, ts_maks_bkg, nama_sumber):
     fig.mkdir(parents=True, exist_ok=True)
     with open(tab / "hasil_minimum_A2.json", "w", encoding="utf-8") as f:
         json.dump(hasil, f, indent=2, ensure_ascii=False, default=float)
+    # distribusi TS latar (untuk replikasi dan gambar ulang tanpa menghitung ulang)
+    np.savez_compressed(tab / f"distribusi_ts_bkg_M{len(ts_bkg)}.npz",
+                        ts_bkg=ts_bkg, ts_maks_bkg=ts_maks_bkg,
+                        sumber=np.array(nama_sumber),
+                        seed_dasar=hasil["metadata"]["seed_dasar"])
 
     baris = []
     for n, h in hasil["sumber"].items():
