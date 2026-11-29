@@ -1,0 +1,219 @@
+{
+  "gabungan_10_tahun": {
+    "sumber": {
+      "TXS 0506+056": {
+        "ra_deg": 77.358185,
+        "dec_deg": 5.693148,
+        "N_dekat_radius": 3725,
+        "TS_obs": 1.6604351842183114,
+        "ns_hat": 15.150290016150512,
+        "k": 766,
+        "M": 10000,
+        "p_pra_trial": 0.0766923307669233,
+        "p_pra_trial_batas_atas_jika_k0": null,
+        "sigma_pra_trial_satu_sisi": 1.4276776518067096,
+        "frac_TS_nol_pseudo": 0.5634
+      },
+      "PKS 1424+240": {
+        "ra_deg": 216.751632,
+        "dec_deg": 23.80001,
+        "N_dekat_radius": 2555,
+        "TS_obs": 8.182395842560979,
+        "ns_hat": 36.16728011504802,
+        "k": 12,
+        "M": 10000,
+        "p_pra_trial": 0.0012998700129987,
+        "p_pra_trial_batas_atas_jika_k0": null,
+        "sigma_pra_trial_satu_sisi": 3.011484117417135,
+        "frac_TS_nol_pseudo": 0.5551
+      }
+    },
+    "dua_sumber": {
+      "TS_maks_obs": 8.182395842560979,
+      "sumber_pemilik_TS_maks": "PKS 1424+240",
+      "k": 24,
+      "M": 10000,
+      "p_pasca_trial": 0.0024997500249975004,
+      "sigma_pasca_trial_satu_sisi": 2.8070659793652184,
+      "trial_factor_efektif": 1.9230769230769234
+    },
+    "ketidakpastian_profil_likelihood": {
+      "TXS 0506+056": {
+        "TS_obs": 1.6604351842183114,
+        "ns_hat": 15.150290016150512,
+        "ns_68": [
+          3.051197927647605,
+          29.18030534514167
+        ],
+        "ns_90": [
+          0.0,
+          39.11973627551113
+        ]
+      },
+      "PKS 1424+240": {
+        "TS_obs": 8.182395842560979,
+        "ns_hat": 36.16728011504802,
+        "ns_68": [
+          22.23798377972194,
+          51.37793132748217
+        ],
+        "ns_90": [
+          13.95095322747188,
+          61.86316820321497
+        ]
+      }
+    },
+    "catatan": "p-value dan sigma satu sisi; pasca-trial untuk dua sumber."
+  },
+  "per_musim_ringkas": {
+    "TXS 0506+056": [
+      {
+        "musim": "IC40",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC59",
+        "TS_obs": 0.7210685317007144,
+        "ns_hat": 4.915528067593129,
+        "p_pra_trial": 0.14685314685314685
+      },
+      {
+        "musim": "IC79",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_I",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_II",
+        "TS_obs": 5.186640511808108,
+        "ns_hat": 10.409613545901502,
+        "p_pra_trial": 0.00999000999000999
+      },
+      {
+        "musim": "IC86_III",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_IV",
+        "TS_obs": 2.153753879734552,
+        "ns_hat": 6.58234259313944,
+        "p_pra_trial": 0.059940059940059943
+      },
+      {
+        "musim": "IC86_V",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_VI",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_VII",
+        "TS_obs": 3.092120629701153,
+        "ns_hat": 8.17728768022979,
+        "p_pra_trial": 0.027972027972027972
+      }
+    ],
+    "PKS 1424+240": [
+      {
+        "musim": "IC40",
+        "TS_obs": 0.16314185300690887,
+        "ns_hat": 0.5109299736273814,
+        "p_pra_trial": 0.3226773226773227
+      },
+      {
+        "musim": "IC59",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC79",
+        "TS_obs": 1.373676822100716,
+        "ns_hat": 3.059897859249113,
+        "p_pra_trial": 0.11788211788211789
+      },
+      {
+        "musim": "IC86_I",
+        "TS_obs": 0.4874830174658564,
+        "ns_hat": 3.4540984048583923,
+        "p_pra_trial": 0.19480519480519481
+      },
+      {
+        "musim": "IC86_II",
+        "TS_obs": 2.539719534302826,
+        "ns_hat": 6.709922295863244,
+        "p_pra_trial": 0.058941058941058944
+      },
+      {
+        "musim": "IC86_III",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_IV",
+        "TS_obs": 4.467600466002047,
+        "ns_hat": 9.988234425158888,
+        "p_pra_trial": 0.01098901098901099
+      },
+      {
+        "musim": "IC86_V",
+        "TS_obs": 2.5536128024269047,
+        "ns_hat": 7.714285748884321,
+        "p_pra_trial": 0.057942057942057944
+      },
+      {
+        "musim": "IC86_VI",
+        "TS_obs": 0.0,
+        "ns_hat": 0.0,
+        "p_pra_trial": 1.0
+      },
+      {
+        "musim": "IC86_VII",
+        "TS_obs": 1.0090973080131143,
+        "ns_hat": 4.458863627981914,
+        "p_pra_trial": 0.11588411588411589
+      }
+    ]
+  },
+  "metadata": {
+    "waktu_jalan": "2026-11-29T19:15:30",
+    "seed_dasar": 42,
+    "M_gabungan": 10000,
+    "M_per_musim": 1000,
+    "radius_deg": 5.0,
+    "nbin_sin_dec": 40,
+    "ambang_profil": {
+      "68%": 1.0,
+      "90%": 2.71
+    },
+    "hasil_gabungan_dipakai_ulang": true,
+    "musim_pemrosesan_ulang": [
+      "IC86_II",
+      "IC86_III",
+      "IC86_IV"
+    ],
+    "versi": {
+      "python": "3.11.9",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.1"
+    },
+    "demo": false
+  }
+}
