@@ -1,1 +1,70 @@
+% ==============================================================================
+% DRAF BAGIAN VALIDASI, DISKUSI, KETERBATASAN, DAN KESIMPULAN
+% ==============================================================================
 
+\section{Validasi Hasil terhadap Literatur}
+
+Untuk mengevaluasi keandalan metode \textit{unbinned maximum likelihood} berbasis posisi spasial yang diimplementasikan, hasil analisis gabungan 10 tahun ($M = 10.000$ \textit{pseudo-experiment}, radius pencarian $\psi_{\max} = 5{,}0^\circ$, 40 bin $\sin\delta$) dibandingkan dengan hasil rujukan resmi Kolaborasi IceCube \cite{rilis10th,prl2020,science2018b}. Ringkasan perbandingan kuantitatif disajikan pada Tabel~\ref{tab:validasi_a2}.
+
+\begin{table*}[htbp]
+\centering
+\caption{Perbandingan hasil utama Kelompok A2 (analisis spasial murni 10 tahun) terhadap publikasi acuan Kolaborasi IceCube.}
+\label{tab:validasi_a2}
+\small
+\begin{tabular}{p{3.1cm} p{2.8cm} p{2.7cm} p{2.3cm} p{1.8cm} p{3.5cm}}
+\hline
+\textbf{Kuantitas} & \textbf{Nilai Kami} & \textbf{Nilai Acuan} & \textbf{Sumber Acuan} & \textbf{Selisih} & \textbf{Penjelasan} \\
+\hline
+Signifikansi lokal PKS 1424+240 & $3{,}01\sigma$ ($p = 0{,}0013$; $TS = 8{,}18$) & $\sim 3{,}0\sigma$ (pendorong utama ekses) & \textit{PRL} 2020 \cite{prl2020}; \texttt{arXiv:2101.\allowbreak 09836} \cite{rilis10th} & $\sim 0{,}01\sigma$ (konsisten) & Tren kelebihan fluks jangka panjang terdeteksi konsisten meski tanpa bobot energi. \\
+\hline
+Jumlah sinyal $\hat{n}_s$ PKS 1424+240 & $36{,}2^{+15{,}2}_{-13{,}9}$ (68\%); $[14{,}0;\,61{,}9]$ (90\%) & Konsisten dengan emisi persisten & \textit{PRL} 2020 \cite{prl2020} & Beda model PDF & Estimator spasial murni menyerap fluktuasi \textit{event} energi menengah dalam radius $5{,}0^\circ$. \\
+\hline
+Signifikansi lokal TXS 0506+056 & $1{,}43\sigma$ ($p = 0{,}0767$; $TS = 1{,}66$) & $\sim 3{,}5\sigma$ (ekses katalog 110 sumber) & \textit{PRL} 2020 \cite{prl2020}; \texttt{arXiv:2101.\allowbreak 09836} \cite{rilis10th} & $-2{,}07\sigma$ (lebih lemah) & Ketiadaan suku PDF energi $S(E)/B(E)$ mengencerkan bobot \textit{event} berenergi $>100\text{ TeV}$. \\
+\hline
+Jumlah sinyal $\hat{n}_s$ TXS 0506+056 & $15{,}2^{+14{,}0}_{-12{,}1}$ (68\%); $<39{,}1$ (90\%) & $\sim 13 \pm 5$ \textit{event} (jendela \textit{flare} 2014--2015) & \textit{Science} 2018 \cite{science2018b} & $+2{,}2$ \textit{event} & Integrasi 10 tahun penuh dan efek pemrosesan ulang data 2012--2015. \\
+\hline
+Signifikansi pasca-trial (2 sumber) & $2{,}81\sigma$ ($p_{\text{pasca}} = 0{,}0025$; $TF = 1{,}92$) & $3{,}3\sigma$ (ekses kolektif 110 sumber) & \textit{PRL} 2020 \cite{prl2020} & $-0{,}49\sigma$ & Uji $TS_{\max}$ dari 2 target vs uji binomial kolektif 110 katalog sumber. \\
+\hline
+Fraksi $TS = 0$ simulasi latar & $56{,}3\%$ (TXS) dan $55{,}5\%$ (PKS) & $\sim 50\%$ (teorema Wilks batas $n_s \ge 0$) & Panduan Bab 6 & $+5{,}5\%$ s.d. $+6{,}3\%$ & Efek sampel berhingga akibat pembatasan radius pencarian $5{,}0^\circ$. \\
+\hline
+\end{tabular}
+\end{table*}
+
+Secara keseluruhan, temuan pada \textbf{PKS 1424+240} ($TS_{\text{obs}} = 8{,}18$; $\hat{n}_s = 36{,}2^{+15{,}2}_{-13{,}9}$; signifikansi pra-trial $3{,}01\sigma$) selaras dengan laporan Kolaborasi IceCube yang menempatkan objek ini sebagai salah satu dari empat kandidat terkuat dalam katalog 110 sumber \cite{rilis10th,prl2020}. Sebaliknya, signifikansi pra-trial \textbf{TXS 0506+056} dalam studi ini ($TS_{\text{obs}} = 1{,}66$; $1{,}43\sigma$) tercatat lebih lemah dibandingkan nilai acuan publikasi ($\sim 3{,}5\sigma$). Perbedaan ini bersumber dari dua faktor metodologis utama: (1) formulasi tingkat minimum hanya memanfaatkan kerapatan posisi spasial $S_i(\psi_i,\sigma_i)/B(\delta_i)$ tanpa bobot spektral energi $S_i(E_i)/B(E_i)$, sehingga beberapa neutrino astrofisika berenergi sangat tinggi ($\sim 100\text{--}300\text{ TeV}$) di sekitar TXS 0506+056 tidak memperoleh bobot dominan terhadap $3.725$ \textit{event} latar berenergi rendah; dan (2) implementasi kerangka analisis generasi lanjut seperti \textit{SkyLLH} menggabungkan pemodelan PDF energi-deklinasi penuh serta simulasi Monte Carlo per musim \cite{skyllh2023}.
+
+Evaluasi stabilitas antarmusim turut mengonfirmasi catatan rilis \texttt{arXiv:2101.\allowbreak 09836} mengenai pembaruan algoritma rekonstruksi periode April 2012--Mei 2015 (\texttt{IC86\_II} hingga \texttt{IC86\_IV}) \cite{rilis10th}. Pada TXS 0506+056, nilai $TS$ terbesar muncul pada musim \texttt{IC86\_II} ($TS = 5{,}19$; $\hat{n}_s = 10{,}4$; $p = 0{,}0100$), \texttt{IC86\_VII} ($TS = 3{,}09$; $\hat{n}_s = 8{,}2$), dan \texttt{IC86\_IV} ($TS = 2{,}15$; $\hat{n}_s = 6{,}6$), sementara \texttt{IC86\_III} menghasilkan $TS = 0$. Penghapusan dua \textit{event} mirip \textit{cascade} pada periode pemrosesan ulang tersebut meredam puncak kilatan 2014--2015 saat dianalisis tanpa pembobotan energi. Sebaliknya, ekses pada PKS 1424+240 terdistribusi lebih merata lintas musim (tertinggi di \texttt{IC86\_IV} dengan $TS = 4{,}47$, \texttt{IC86\_V} dengan $TS = 2{,}55$, dan \texttt{IC86\_II} dengan $TS = 2{,}54$), mencerminkan karakter emisi sumber persisten jangka panjang.
+
+% ------------------------------------------------------------------------------
+\section{Diskusi dan Keterbatasan}
+
+\subsection{Interpretasi Astrofisika dan Evaluasi Pertanyaan Wajib}
+
+\paragraph{Mekanisme Produksi Neutrino di Blazar.}
+Kelebihan kejadian pada arah PKS 1424+240 ($\hat{n}_s = 36{,}2^{+15{,}2}_{-13{,}9}$, signifikansi pasca-trial $2{,}81\sigma$) dan fluktuasi positif pada TXS 0506+056 ($\hat{n}_s = 15{,}2^{+14{,}0}_{-12{,}1}$) konsisten dengan skenario akselerasi hadronik di dalam jet relativistik inti galaksi aktif (\textit{blazar}). Proton berenergi ultra-tinggi berinteraksi dengan medan foton radiasi sinkrotron/eksternal melalui proses fotohadronik ($p\gamma \rightarrow \Delta^+ \rightarrow n\pi^+$) maupun dengan gas ambien ($pp \rightarrow \pi^\pm + X$). Peluruhan pion bermuatan ($\pi^+ \rightarrow \mu^+ \nu_\mu$, diikuti $\mu^+ \rightarrow e^+ \nu_e \bar{\nu}_\mu$) menghasilkan neutrino kosmik yang setelah mengalami osilasi lintas jarak kosmologis ($z = 0{,}3365$ dan $z = 0{,}6045$) tiba di Bumi dengan rasio \textit{flavor} mendekati $1:1:1$, sementara peluruhan pion netral ($\pi^0 \rightarrow \gamma\gamma$) berkorelasi dengan emisi sinar gamma energi tinggi dalam kerangka astronomi \textit{multi-messenger} \cite{science2018a}. Meskipun demikian, karena signifikansi pasca-trial terbaik ($2{,}81\sigma$) belum melampaui ambang penemuan baku $5\sigma$, hasil ini diinterpretasikan secara hati-hati sebagai petunjuk kelebihan fluks (\textit{excess}) yang konsisten dengan hipotesis sumber titik, bukan bukti konklusif penemuan.
+
+\paragraph{Hilangnya Informasi Akibat Respons Terbinning dan Uji Kepekaan (Bab 9.1).}
+Dalam rilis data publik IceCube, fungsi respons instrumen ($A_{\text{eff}}$ dan matriks \textit{smearing}) hanya disediakan dalam 3 bin deklinasi kasar ($\sin\delta$), sehingga korelasi halus antara energi neutrino induk, sudut zenit, dan gradien absorpsi Bumi di sekitar horizon ($\sin\delta \approx 0$) menjadi terata-ratakan. Pada tingkat pemodelan latar $B(\delta)$, uji kepekaan parameter secara \textit{one-at-a-time} menunjukkan bahwa perubahan jumlah bin $\sin\delta$ dari $20 \rightarrow 40\text{ (baku)} \rightarrow 60$ menggeser nilai $TS_{\text{obs}}$ TXS 0506+056 sebesar $2{,}20 \rightarrow 1{,}66 \rightarrow 1{,}59$ (perubahan $+32{,}3\%$ pada 20 bin dan $-4{,}2\%$ pada 60 bin relatif terhadap baku) serta menggeser $TS_{\text{obs}}$ PKS 1424+240 sebesar $8{,}85 \rightarrow 8{,}18 \rightarrow 7{,}83$ ($+8{,}1\%$ dan $-4{,}3\%$). Hal ini membuktikan bahwa \textit{binning} yang terlalu kasar ($20$ bin) meratakan puncak distribusi latar di ekuator langit sehingga cenderung melebih-lebihkan nilai $TS$. Selain itu, estimasi $B(\delta)$ terpisah per musim menurunkan $TS_{\text{obs}}$ sebesar $8{,}4\%$ pada PKS 1424+240 ($8{,}18 \rightarrow 7{,}49$) dan $23{,}0\%$ pada TXS 0506+056 ($1{,}66 \rightarrow 1{,}28$) akibat meningkatnya derau statistik pada sampel per musim, sementara pelebaran radius pencarian ($3^\circ \rightarrow 5^\circ \rightarrow 7^\circ$) menaikkan $TS_{\text{obs}}$ PKS 1424+240 dari $4{,}55 \rightarrow 8{,}18 \rightarrow 9{,}27$ karena menangkap ekor PSF Gaussian 2D dari \textit{event} dengan $\sigma_i > 1^\circ$.
+
+\paragraph{Perbedaan Pencarian Time-Integrated vs Alert Kilatan 2017 (Bab 9.2 - Pertanyaan 1).}
+Signifikansi \textit{time-integrated} 10 tahun TXS 0506+056 dalam studi ini ($1{,}43\sigma$) berbeda jauh dari signifikansi $\sim 3\sigma$ pada peristiwa koinsidensi peringatan IceCube-170922A tahun 2017 \cite{science2018a} karena perbedaan hipotesis statistik yang diuji. Pencarian \textit{time-integrated} mengasumsikan emisi sumber konstan selama $\sim 3.650$ hari pengamatan; akibatnya, ribuan hari periode tenang (\textit{quiescent}) mengakumulasi latar belakang neutrino atmosfer ($3.725$ \textit{event} dalam radius $5{,}0^\circ$) yang mengencerkan sinyal dari episode kilatan berdurasi singkat. Sebaliknya, analisis \textit{time-dependent} pada tahun 2017 membatasi jendela waktu pencarian secara ketat di sekitar fase \textit{flare} sinar gamma \textit{Fermi}-LAT, sehingga jumlah latar atmosfer di dalam jendela waktu sempit tersebut sangat kecil dan rasio sinyal terhadap latar meningkat tajam.
+
+\paragraph{Makna Kuantitatif Trial Factor 2 Sumber vs All-Sky Scan (Bab 9.2 - Pertanyaan 2).}
+Pengujian dua kandidat sumber secara simultan memperbesar peluang munculnya fluktuasi acak latar belakang yang menyerupai sinyal. Secara teoretis, koreksi Šidák untuk $K = 2$ sumber independen memberikan faktor penalti $p_{\text{pasca}} = 1 - (1 - p_{\text{pra}})^2 \approx 2\,p_{\text{pra}}$. Dari simulasi $M = 10.000$ \textit{pseudo-experiment} pada PKS 1424+240, nilai $p_{\text{pra-trial}} = 0{,}00130$ meningkat menjadi $p_{\text{pasca-trial}} = 0{,}00250$, menghasilkan \textit{trial factor} efektif terukur sebesar $TF = 1{,}92$ (mengoreksi signifikansi dari $3{,}01\sigma$ menjadi $2{,}81\sigma$). Nilai $TF \approx 1{,}92$ ini jauh lebih kecil dibandingkan pencarian seluruh langit (\textit{all-sky scan}, Kelompok A3) yang memindai puluhan ribu titik kisi koordinat independen sehingga menanggung \textit{trial factor} efektif pada orde $10^3\text{--}10^4$ dan membutuhkan $TS_{\text{obs}}$ yang jauh lebih besar untuk mencapai signifikansi yang setara.
+
+\subsection{Keterbatasan Analisis dan Deklarasi Alat Bantu}
+
+\paragraph{Keterbatasan Metodologis.}
+Terdapat tiga keterbatasan utama dalam model tingkat minimum ini: (1) tidak dimasukkannya distribusi energi $S_i(E_i)/B(E_i)$ untuk memisahkan spektrum neutrino astrofisika yang keras ($\sim E^{-2}$) dari latar atmosfer yang curam ($\sim E^{-3{,}7}$); (2) tidak dimodelkannya variabilitas temporal (\textit{light curve}) untuk menangkap episode \textit{flaring} blazar; serta (3) penggunaan aproksimasi PSF Gaussian 2D simetris sebagai pengganti fungsi sebaran titik non-parametrik berbasis simulasi Monte Carlo penuh.
+
+\paragraph{Deklarasi Penggunaan Perangkat Lunak dan Asisten AI.}
+Seluruh pemrosesan data dan simulasi statistik dieksekusi menggunakan bahasa pemrograman \texttt{Python 3.11.9} dengan pustaka \texttt{NumPy 2.4.6}, \texttt{SciPy 1.17.1}, dan \texttt{Pandas 3.1.1}. Asisten kecerdasan buatan (AI) dimanfaatkan secara terbatas untuk membantu verifikasi sintaks pemformatan \LaTeX{} dan penyuntingan struktur bahasa laporan; seluruh perhitungan matematis, ekstraksi data, dan interpretasi fisis telah diverifikasi secara mandiri oleh tim.
+
+% ------------------------------------------------------------------------------
+\section{Kesimpulan}
+
+Analisis pencarian sumber titik neutrino \textit{time-integrated} pada 1.134.450 kejadian jejak muon IceCube periode 2008--2018 (\texttt{PS-IC40-\allowbreak IC86\_VII}) menggunakan metode \textit{unbinned maximum likelihood} spasial menghasilkan temuan utama berikut:
+\begin{enumerate}
+    \item Pada arah blazar \textbf{PKS 1424+240}, diperoleh statistik uji $TS_{\text{obs}} = 8{,}18$ dengan estimasi kejadian sinyal $\hat{n}_s = 36{,}2^{+15{,}2}_{-13{,}9}$ (interval kepercayaan $68\%$) dan signifikansi pra-trial $3{,}01\sigma$ ($p = 0{,}0013$), yang konsisten dengan laporan kelebihan fluks jangka panjang pada katalog sumber titik IceCube.
+    \item Pada arah blazar \textbf{TXS 0506+056}, diperoleh $TS_{\text{obs}} = 1{,}66$ dengan $\hat{n}_s = 15{,}2^{+14{,}0}_{-12{,}1}$ (batas atas $90\%$ sebesar $39{,}1$ kejadian) dan signifikansi pra-trial $1{,}43\sigma$ ($p = 0{,}0767$), di mana sinyal tersebar terutama pada musim \texttt{IC86\_II}, \texttt{IC86\_IV}, dan \texttt{IC86\_VII}.
+    \item Setelah memperhitungkan koreksi uji ganda dua sumber (\textit{trial factor} efektif $1{,}92$), signifikansi global tertinggi kelompok ini tercatat sebesar $2{,}81\sigma$ ($p_{\text{pasca}} = 0{,}0025$) pada PKS 1424+240, yang mengindikasikan petunjuk kelebihan fluks (\textit{excess}) yang konsisten dengan emisi neutrino astrofisika namun belum mencapai ambang penemuan $5\sigma$.
+\end{enumerate}
